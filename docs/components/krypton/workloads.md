@@ -88,6 +88,12 @@ version. Key rotation is not implemented yet: every key has a single version.
 
 ### Get a client certificate
 
+::: danger Tenant ID and CA must match Krypton
+The certificate's common name must be exactly the tenant ID, and the issuing CA
+must be the one in Krypton's `kmip.tls.ca_path`.
+See [Settings that must match](/components/cmk/settings-that-must-match#workload-certificates).
+:::
+
 Krypton returns a key only to a client whose certificate's subject common name
 (CN) is the key's tenant ID.
 

@@ -79,7 +79,7 @@ sequenceDiagram
     BR-->>Svc: Done
 ```
 
-<Badge type="danger" text="Sandbox" /> Krypton records the keys and accepts the
+In <Badge type="danger" text="Sandbox" />, Krypton records the keys and accepts the
 activation, but does not process activations yet: no key material is created.
 Protecting the L2 key with the customer's L1 key is part of the target
 architecture. See [CMK-2-Krypton Bridge](/components/cmk/krypton-bridge) and
@@ -162,8 +162,7 @@ binds them to their tenant. Krypton returns a key only while it is active, and
 overwrites it in memory when the connection closes. The workload encrypts and
 decrypts the data itself, and fetches the key again regularly. See
 [Use keys in a workload](/components/krypton/workloads) and
-[KMIP](/components/krypton/kmip). This flow is in
-<Badge type="danger" text="Sandbox" />.
+[KMIP](/components/krypton/kmip). This flow is in <Badge type="danger" text="Sandbox" />.
 
 ## See also
 

@@ -322,12 +322,12 @@ See `config.sessionManager` in [values.yaml][values] for the defaults.
 
 | Setting | Description |
 | --- | --- |
-| `callbackURL` | **Required.** Absolute public URL of the callback endpoint, for example `https://api.example.com/sm/callback`. Sent to the identity providers as `redirect_uri`; register it at each of them. The endpoint itself is always served at `/sm/callback` |
-| `allowedRedirectBaseURLs` | **Required.** Allowed beginnings of `request_uri`, `error_uri` and `post_logout_redirect_uri`, see below. Without an entry for the CMK UI, its logins and logouts fail with `400` |
+| `callbackURL` <Badge type="danger" text="must match" /> | **Required.** Absolute public URL of the callback endpoint, for example `https://api.example.com/sm/callback`. Sent to the identity providers as `redirect_uri`; register it at each of them. The endpoint itself is always served at `/sm/callback` |
+| `allowedRedirectBaseURLs` <Badge type="danger" text="must match" /> | **Required.** Allowed beginnings of `request_uri`, `error_uri` and `post_logout_redirect_uri`, see below. Without an entry for the CMK UI, its logins and logouts fail with `400` |
 | `sessionDuration` | Maximum session lifetime. Also the lifetime of a pending login |
 | `idleSessionTimeout` | A session ends after this time without API requests |
 | `allowHttpScheme` | Accept identity providers served over `http`. Keep `false`; for local development only |
-| `csrfSecret` | **Required.** Value reference. **At least 32 bytes**, or the API server does not start. **Must be the same secret as ExtAuthZ's `csrfSecret`**, see below |
+| `csrfSecret` <Badge type="danger" text="must match" /> | **Required.** Value reference. **At least 32 bytes**, or the API server does not start. **Must be the same secret as ExtAuthZ's `csrfSecret`**, see below |
 
 ::: danger csrfSecret is shared with ExtAuthZ
 Session Manager and ExtAuthZ **must use the same CSRF secret**: Session Manager's
@@ -335,7 +335,8 @@ Session Manager and ExtAuthZ **must use the same CSRF secret**: Session Manager'
 Session Manager creates the CSRF token with this secret when the user signs in, and ExtAuthZ
 checks the token with its own copy on every API call. If the secrets differ, users can sign in
 but every API call from the CMK UI fails with `401` and `CSRF token is not valid`. See
-[Shared CSRF secret](/components/cmk/security/configuration#shared-csrf-secret).
+[Shared CSRF secret](/components/cmk/security/configuration#shared-csrf-secret) and
+[Settings that must match](/components/cmk/settings-that-must-match#csrf-secret).
 :::
 
 Session Manager compares each entry of `allowedRedirectBaseURLs` with the beginning of the
@@ -368,8 +369,8 @@ Recommended values:
 
 | Template | `name` | `path` | `domain` | `secure` | `httpOnly` | `sameSite` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `sessionCookieTemplate` | `__Host-Http-SESSION` (required by ExtAuthZ) | `/` | empty | `true` | `true` | `None`, or `Lax` if UI and API share a registrable domain |
-| `csrfCookieTemplate` | `CSRF` (required by the CMK UI) | `/` | parent domain of UI and API | `true` | `false` | `Strict` |
+| `sessionCookieTemplate` <Badge type="danger" text="must match" /> | `__Host-Http-SESSION` (required by ExtAuthZ) | `/` | empty | `true` | `true` | `None`, or `Lax` if UI and API share a registrable domain |
+| `csrfCookieTemplate` <Badge type="danger" text="must match" /> | `CSRF` (required by the CMK UI) | `/` | parent domain of UI and API | `true` | `false` | `Strict` |
 | `loginCSRFCookieTemplate` | empty (defaults to `__Host-LoginCSRF`) | `/` | empty | `true` | `true` | `Lax` |
 
 The chart's defaults are these values, except `csrfCookieTemplate.domain`, which you set. The

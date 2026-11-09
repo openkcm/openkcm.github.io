@@ -14,6 +14,14 @@ chart for agents yet.
 
 ## Describe the agent on the root node
 
+::: danger One name in four places
+The agent's `name` in its bootstrap configuration, its segment in
+`topology.segments`, its entry in `connections` and, with mutual TLS, its entry in
+`auth.identity` must all be the same. Run the agent from the same release as the
+root node.
+See [Settings that must match](/components/cmk/settings-that-must-match#agent-name).
+:::
+
 The root node decides which agents exist. For each agent, its configuration
 needs:
 

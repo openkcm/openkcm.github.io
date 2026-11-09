@@ -11,6 +11,13 @@ every shared environment, and review them again with each release.
 
 ## Mutual TLS on the gRPC port
 
+::: danger Shared with every client of the root node
+Each agent's and the CMK-2-Krypton Bridge's client certificate must carry one
+URI that is listed in `auth.identity`, and be signed by the CA in
+`server.ca_path`. Otherwise the root node refuses the connection.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-identities).
+:::
+
 Configure `auth` on the root node in every environment except a local test.
 Without it, the root node serves its gRPC APIs in plain text to every client
 that can reach it.

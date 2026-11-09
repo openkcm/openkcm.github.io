@@ -125,6 +125,13 @@ are called across deployments.
 | Status endpoints (probes, metrics) | 8888 (ExtAuthZ: 8080) | Both | The kubelet and your metrics collector |
 | AMQP broker | 5671 | Central or regional | Registry, CMK, your regional services, with mutual TLS |
 
+::: danger Plan the settings that services share
+Several settings must hold the same value in two services: the CSRF secret,
+the client data signing keys, the queue pairs and the region names. Decide them
+before you install, and check them after every change.
+See [Settings that must match](/components/cmk/settings-that-must-match#checklist).
+:::
+
 ## Installation order
 
 Install the central deployment first, then each regional deployment:

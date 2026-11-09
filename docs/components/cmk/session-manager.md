@@ -64,6 +64,13 @@ sends its value back in the `x-csrf-token` header. ExtAuthZ checks that header,
 so Session Manager and ExtAuthZ **must be configured with the same CSRF secret**;
 see [Shared CSRF secret](/components/cmk/security/configuration#shared-csrf-secret).
 
+::: danger Shared with ExtAuthZ and the CMK UI
+Session Manager's `csrfSecret` must be byte for byte the same as ExtAuthZ's.
+Keep the cookie names `__Host-Http-SESSION` and `CSRF`: ExtAuthZ and the CMK UI
+read them.
+See [Settings that must match](/components/cmk/settings-that-must-match#csrf-secret).
+:::
+
 ## Session checks
 
 ExtAuthZ calls the gRPC method `GetSession` for every request that carries a

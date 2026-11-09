@@ -37,6 +37,13 @@ the chart's `networkPolicy.kmip.from`.
 
 ## Connect
 
+::: danger Shared with the workloads
+The common name of a workload's client certificate must be the ID of the
+tenant whose keys it reads, and the certificate must be signed by the CA in
+`tls.ca_path`. Otherwise Krypton answers `PermissionDenied`.
+See [Settings that must match](/components/cmk/settings-that-must-match#workload-certificates).
+:::
+
 The server requires TLS 1.3 and a client certificate signed by the CA of
 `tls.ca_path`. It speaks KMIP 1.0 to 1.4 over TCP.
 

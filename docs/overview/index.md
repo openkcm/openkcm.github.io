@@ -106,8 +106,8 @@ flowchart TB
 | Customer key protecting the Krypton key hierarchy | Not yet available |
 | Gateway components running next to the workloads | Not yet available |
 
-<Badge type="danger" text="Sandbox" /> means: ready to try out and evaluate, under
-active development, and not intended for production use yet.
+The label <Badge type="danger" text="Sandbox" /> means: ready to try out and evaluate,
+under active development, and not intended for production use yet.
 
 ## Who uses OpenKCM
 

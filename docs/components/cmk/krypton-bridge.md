@@ -76,6 +76,18 @@ It takes effect only for keys that are in the configuration or have a built-in
 default. Use it for secrets: keep the key in `config` with an empty value, and
 set the variable from a Secret with `extraEnvs`.
 
+::: danger Shared with CMK and the Registry
+- `config.orbital.amqp`: the queues must be connected, through the broker, to
+  the `eventProcessor.targets` entry of CMK for the Bridge's region.
+- `config.registry.region`: the CMK region of the tenants the Bridge onboards;
+  the Registry needs a target with this name.
+- `config.registry.systemType`: must pass the Registry's `System.Type` rule.
+
+If they differ, tasks never reach the Bridge, or the tenant is missing in the
+Registry although the job reports `JOB_STATUS_DONE`.
+See [Settings that must match](/components/cmk/settings-that-must-match#task-queues-of-the-bridge).
+:::
+
 Chart values, for example `cmk-krypton-bridge.yaml`, here with the tasks of the
 region `eu10`:
 

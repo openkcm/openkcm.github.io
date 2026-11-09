@@ -198,6 +198,8 @@ To rotate the shared CSRF secret, follow
 [Rotate the secret](/components/cmk/security/configuration#rotate-the-secret); to
 rotate the client data signing key, follow the
 [rotation procedure](/components/cmk/security/client-data#key-rotation).
+Both change a setting that two services share; check them afterwards with
+[Settings that must match](/components/cmk/settings-that-must-match).
 
 ## See also
 

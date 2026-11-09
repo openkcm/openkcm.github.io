@@ -119,6 +119,7 @@ export default withMermaid({
           text: 'Deploy and operate',
           items: [
             {text: 'Deployment planning', link: '/components/cmk/deployment'},
+            {text: 'Settings that must match', link: '/components/cmk/settings-that-must-match'},
             {text: 'Install the Registry', link: '/components/cmk/install-registry'},
             {text: 'Install a regional deployment', link: '/components/cmk/security/configuration'},
             {text: 'Request walkthrough', link: '/components/cmk/security/walkthrough'},
@@ -190,6 +191,7 @@ export default withMermaid({
           items: [
             {text: 'Install the root node', link: '/components/krypton/install'},
             {text: 'Agents', link: '/components/krypton/agents'},
+            {text: 'Settings that must match', link: '/components/cmk/settings-that-must-match#krypton'},
             {text: 'Security', link: '/components/krypton/security'},
           ]
         },

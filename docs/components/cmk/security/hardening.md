@@ -6,6 +6,12 @@ settings depend on your environment and must be decided by you. The
 [regional installation guide](/components/cmk/security/configuration) applies
 most of them.
 
+::: danger Check the settings that services share
+Before you go live, check every item of the shared settings: a mismatch
+often shows only under real traffic.
+See [Settings that must match](/components/cmk/settings-that-must-match#checklist).
+:::
+
 ## Edge
 
 - Route every API request for CMK through ExtAuthZ: attach the external

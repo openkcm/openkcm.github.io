@@ -63,6 +63,14 @@ More examples are in the [request walkthrough](/components/cmk/security/walkthro
 
 ## Signing keys
 
+::: danger ExtAuthZ and CMK must share one key pair and one key ID
+ExtAuthZ's `clientData.signingKeyIDFilePath` names the private key, for
+example `key1.pem`. CMK's `clientData.signingKeysPath` must hold the matching
+public key under the same name, `key1.pem`. If the name or the key pair differs,
+CMK rejects every API request with `500 NO_BUSINESS_DATA`.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-data-signing-keys).
+:::
+
 ExtAuthZ signs the client data with an RSA private key. CMK verifies the
 signature with the matching public key. A **key ID** ties the two together:
 ExtAuthZ writes it into the client data as `kid`, and CMK uses it to pick the

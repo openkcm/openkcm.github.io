@@ -191,6 +191,13 @@ Every task needs an answer. With Orbital, the handler sets one of these:
 
 ## Region configuration
 
+::: danger Shared between CMK and your service
+The target's `region` must equal your systems' `region` in the Registry, and its
+two addresses must be the queues that your service reads and answers on. If they
+differ, tasks fail or are retried for about a day.
+See [Settings that must match](/components/cmk/settings-that-must-match#task-queues-of-a-system-region).
+:::
+
 The platform operator configures one entry per system region in the
 [`eventProcessor.targets`](/components/cmk/security/cmk-config#eventprocessor)
 of each regional CMK whose tenants have systems there, with the broker URL and

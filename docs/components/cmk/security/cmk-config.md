@@ -304,6 +304,14 @@ reads are not needed. Decide in addition:
 
 ## clientData
 
+::: danger Shared with ExtAuthZ: one key pair, one key ID
+`signingKeysPath` holds the **public** keys of ExtAuthZ's signing keys, each
+under the **same name** as its private key in ExtAuthZ, for example `key1.pem`.
+If the name or the key pair differs, CMK rejects every API request with
+`500 NO_BUSINESS_DATA`. `authContextFields` must contain `issuer`.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-data-signing-keys).
+:::
+
 Used by the API server to verify the [signed client data](/components/cmk/security/client-data)
 from ExtAuthZ. See `config.clientData` in `values.yaml`.
 
@@ -488,6 +496,13 @@ scheduler:
 
 ## tenantManager
 
+::: danger Shared with the Registry: the queue pair of this region
+`amqp.source` equals the Registry target's `target`, and `amqp.target` equals
+its `source`, for this region only. If they differ, the tenants of this region
+stay in `STATUS_PROVISIONING`.
+See [Settings that must match](/components/cmk/settings-that-must-match#tenant-job-queues).
+:::
+
 The tenant manager receives the jobs of this region's tenants from the central
 Registry over AMQP: provision, apply and remove authentication, update the
 tenant configuration, block, unblock and terminate. It is required when
@@ -528,6 +543,13 @@ tenantManager:
 ```
 
 ## eventProcessor
+
+::: danger Shared with the systems and the CMK-2-Krypton Bridge: one target per region
+Each target's `region` equals the systems' region in the Registry, and its
+queues are the ones that the services, or the Bridge, read and answer on. Tasks
+for a region without a matching target fail.
+See [Settings that must match](/components/cmk/settings-that-must-match#task-queues-of-a-system-region).
+:::
 
 The event reconciler sends key and system tasks over AMQP to the region of each
 affected system, and retries them until the region answers. It is required when
@@ -749,7 +771,8 @@ See `config.keystorePool`, `config.provisioning` and `config.landscape` in
   `localityId`, `commonName`, `managementAccessData` (a YAML string) and
   `supportedRegions`.
 - `landscape.name`: landscape name in notifications.
-- `landscape.region`: region of this CMK installation. Shown in notifications,
+- `landscape.region` <Badge type="danger" text="must match" />: region of this CMK installation, with the same
+  name as the region's Registry target and the tenants' `region`. Shown in notifications,
   sent with key and system tasks, and the locality of new HYOK client
   certificates.
 - `landscape.uiBaseUrl`: URL of the CMK UI for the links in workflow

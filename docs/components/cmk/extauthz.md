@@ -117,6 +117,12 @@ CMK verifies the signature with the public key of the same name
 (`clientData.signingKeysPath`). See
 [Signed client data](/components/cmk/security/client-data#signing-keys).
 
+::: danger Shared settings
+ExtAuthZ shares its signing key pair and key ID with CMK, and its CSRF secret
+with Session Manager. Both must match exactly.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-data-signing-keys).
+:::
+
 ## Configuration
 
 Every setting, with defaults, examples and troubleshooting, is described in the

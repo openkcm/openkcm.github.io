@@ -55,8 +55,12 @@ different hosts, the gateway must allow requests from the UI's origin (CORS),
 and Session Manager must accept the UI as a return address
 (`allowedRedirectBaseURLs`).
 
-The UI expects Session Manager's CSRF cookie to be named `CSRF`. See
-[Security configuration](/components/cmk/security/configuration#settings-that-must-match).
+::: danger Shared with Session Manager and the gateway
+The UI reads Session Manager's CSRF cookie under the name `CSRF`. Session
+Manager's `allowedRedirectBaseURLs` and the gateway's CORS origin must name the
+UI, and `config.apiBaseUrl` the one host that serves `/cmk/v1` and `/sm/*`.
+See [Settings that must match](/components/cmk/settings-that-must-match#callback-and-ui-addresses).
+:::
 
 ## Deployment
 

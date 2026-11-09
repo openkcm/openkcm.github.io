@@ -613,9 +613,15 @@ jwt:
 
 ## sessionPathPrefixes
 
+::: danger Fixed by the CMK API
+Keep `/cmk/v1/`, the base path of the CMK API. ExtAuthZ reads the tenant from
+the next path segment and looks up the session cookie of that tenant.
+See [Settings that must match](/components/cmk/settings-that-must-match#cookie-names-and-session-paths).
+:::
+
 | Setting | Default | Description |
 | --- | --- | --- |
-| `sessionPathPrefixes` | `[]` (chart: `["/cmk/v1/"]`) | Path prefixes whose next path segment is the tenant ID |
+| `sessionPathPrefixes` <Badge type="danger" text="must match" /> | `[]` (chart: `["/cmk/v1/"]`) | Path prefixes whose next path segment is the tenant ID |
 
 On these paths, and only when `sessionManager.enabled` is `true`, ExtAuthZ:
 
@@ -687,12 +693,13 @@ exactly the same bytes. Session Manager creates the CSRF token with its secret
 when the user signs in; ExtAuthZ checks the token with its own secret on every
 session request. If the secrets differ, every API call from the CMK UI fails with
 `401` and `CSRF token is not valid`. See
-[Shared CSRF secret](/components/cmk/security/configuration#shared-csrf-secret).
+[Shared CSRF secret](/components/cmk/security/configuration#shared-csrf-secret) and
+[Settings that must match](/components/cmk/settings-that-must-match#csrf-secret).
 :::
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `csrfSecret` | empty | Value reference to the CSRF secret. **Must contain exactly the same bytes** as Session Manager's `sessionManager.csrfSecret` |
+| `csrfSecret` <Badge type="danger" text="must match" /> | empty | Value reference to the CSRF secret. **Must contain exactly the same bytes** as Session Manager's `sessionManager.csrfSecret` |
 
 - Use at least 32 bytes: Session Manager does not start with fewer.
 - The value is used byte for byte. A trailing newline in the file is part of
@@ -733,9 +740,17 @@ they end with the session.
 
 ## clientData
 
+::: danger Shared with CMK: one key pair, one key ID
+ExtAuthZ signs with the **private** key named in its key ID file, for example
+`key1.pem`. CMK verifies with the matching **public** key under the **same name**
+in its `clientData.signingKeysPath`. If the name or the key pair differs, CMK
+rejects every API request with `500 NO_BUSINESS_DATA`.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-data-signing-keys).
+:::
+
 | Setting | Default | Description |
 | --- | --- | --- |
-| `signingKeyIDFilePath` | - (chart: `/etc/extauthz-signing/keyId`) | Path of a file that contains the ID of the active signing key. Its directory holds the private keys and must exist at startup |
+| `signingKeyIDFilePath` <Badge type="danger" text="must match" /> | - (chart: `/etc/extauthz-signing/keyId`) | Path of a file that contains the ID of the active signing key. Its directory holds the private keys and must exist at startup |
 
 - The file content, with surrounding whitespace removed, is the key ID. Use
   only letters, digits, `-`, `_` and `.`, without `.pem`, for example

@@ -187,6 +187,13 @@ They control how often a task is sent again:
 
 ### Targets
 
+::: danger Shared with the CMK of each region: region name and queue pair
+`region` is the name used in the tenants' `region`. `connection.amqp.target`
+equals that CMK's `tenantManager.amqp.source`, and `connection.amqp.source` its
+`tenantManager.amqp.target`. If they differ, tenants are never provisioned.
+See [Settings that must match](/components/cmk/settings-that-must-match#tenant-job-queues).
+:::
+
 Configure one target in `orbital.targets` for each region that has a CMK:
 
 - `region` is the region name, as used in `RegisterTenant`. A tenant's jobs go to the

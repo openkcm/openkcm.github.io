@@ -424,6 +424,13 @@ stateDiagram-v2
 
 ## Region configuration
 
+::: danger Shared between the Registry, CMK and the Bridge
+The region name and the queue pair below must be the same on both sides. A
+mismatch does not stop a service from starting: tenants stay in
+`STATUS_PROVISIONING` or go to `STATUS_PROVISIONING_ERROR`.
+See [Settings that must match](/components/cmk/settings-that-must-match#tenant-job-queues).
+:::
+
 The platform operator connects each CMK region once, before tenants are
 registered for it:
 

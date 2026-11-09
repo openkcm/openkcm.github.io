@@ -25,6 +25,13 @@ Repository: [openkcm/cmk](https://github.com/openkcm/cmk)
 - Map the tenant's identity provider groups to CMK roles. See
   [CMK authorization](/components/cmk/security/cmk-authorization).
 
+::: danger Shared with ExtAuthZ and the Registry
+CMK's `clientData.signingKeysPath` holds ExtAuthZ's public signing keys under
+the same names as ExtAuthZ's private keys, and its tenant queues are crossed over
+with the Registry's target for this region.
+See [Settings that must match](/components/cmk/settings-that-must-match#client-data-signing-keys).
+:::
+
 ## Key types
 
 Each tenant gets a dedicated keystore, which CMK takes from a pool of prepared

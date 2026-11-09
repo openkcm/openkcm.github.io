@@ -105,6 +105,14 @@ flowchart LR
 
 ### Settings that must match
 
+::: danger These settings are shared between services
+Each setting below must hold the same value in two places. A service cannot
+see the other copy, so a mismatch rarely stops it from starting: it shows up
+later, as failed sign-ins, rejected API calls or tenants that are never
+provisioned.
+See [Settings that must match](/components/cmk/settings-that-must-match).
+:::
+
 | What | Where | Rule |
 | --- | --- | --- |
 | CSRF secret | Session Manager `sessionManager.csrfSecret`, ExtAuthZ `csrfSecret` | **The same secret in both services**: identical bytes, at least 32. See [Shared CSRF secret](#shared-csrf-secret) |
